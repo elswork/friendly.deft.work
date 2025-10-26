@@ -41,7 +41,9 @@ def handle_feedback():
             response_text = gemini_response.text
             resp.say(f"Has dicho: {speech_result}. La IA responde: {response_text}")
         except Exception as e:
+            import traceback
             print(f"Error with Gemini API: {e}")
+            traceback.print_exc()
             resp.say("Lo siento, hubo un error al procesar tu solicitud con la IA.")
             response_text = "Error en la IA."
     else:
